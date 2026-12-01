@@ -92,8 +92,14 @@ while is_running:
             player1.score += 1
         score_text = font1.render(f"{player1.score} : {player2.score}", True, (255, 255, 255))
         window.blit(score_text, (window_width // 2 - score_text.get_width() // 2, 20))
-
-
+        if player1.score >= 5:
+            is_playing = False
+            winner_text = font1.render("Player 1 Wins!", True, (255, 255, 255))
+            window.blit(winner_text, (window_width // 2 - winner_text.get_width() // 2, window_height // 2 - winner_text.get_height() // 2))
+        if player2.score >= 5:
+            is_playing = False
+            winner_text = font1.render("Player 2 Wins!", True, (255, 255, 255))
+            window.blit(winner_text, (window_width // 2 - winner_text.get_width() // 2, window_height // 2 - winner_text.get_height() // 2))
 
     display.update()
     clock.tick(FPS)
